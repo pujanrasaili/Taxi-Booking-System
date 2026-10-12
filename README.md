@@ -1,26 +1,26 @@
-# 🚖 Taxi Booking System
+# Taxi Booking System
 
 A desktop taxi booking application built with Python, Tkinter, and SQLite — supporting customers, drivers, and admins with a full booking management workflow.
 
-## 📸 Features
+## Features
 
-### 👤 Customer
+### Customer
 - Register and login
 - Book a ride (choose vehicle type, pickup/dropoff, date & time)
 - View, update, and cancel bookings
 - Fare estimate with peak hour & night surcharge
 
-### 🚗 Driver
+### Driver
 - Self-registration (pending admin approval)
 - View and accept assigned bookings
 - Update trip status (accepted → started → completed)
 
-### 🛠️ Admin
+### Admin
 - Approve or reject driver registrations
 - Manage all bookings
 - View all customers and drivers
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Usage |
 |------------|-------|
@@ -28,7 +28,7 @@ A desktop taxi booking application built with Python, Tkinter, and SQLite — su
 | Tkinter | GUI framework |
 | SQLite | Local database |
 
-## 🚀 How to Run
+## How to Run
 
 1. Clone or download this repository
 2. Make sure Python 3 is installed
@@ -45,7 +45,7 @@ A desktop taxi booking application built with Python, Tkinter, and SQLite — su
    python start.py
 ```
 
-## 🔑 Test Accounts
+## Test Accounts
 
 | Role | Email | Password |
 |------|-------|----------|
@@ -53,7 +53,7 @@ A desktop taxi booking application built with Python, Tkinter, and SQLite — su
 | Driver | ram@gmail.com | ram123 |
 | Admin | admin@gmail.com | admin123 |
 
-## 💰 Fare Calculation
+## Fare Calculation
 
 | Vehicle | Base Fare | Per KM |
 |---------|-----------|--------|
@@ -66,7 +66,7 @@ A desktop taxi booking application built with Python, Tkinter, and SQLite — su
 > Peak hours (8–10 AM, 5–8 PM): 1.5x multiplier  
 > Night hours (11 PM–6 AM): 1.3x multiplier
 
-## 📁 Project Structure
+## Project Structure
 ```
 ├── start.py              # App entry point
 ├── login.py              # Login page
@@ -81,6 +81,6 @@ A desktop taxi booking application built with Python, Tkinter, and SQLite — su
 └── validation_utils.py   # Input validation
 ```
 
-## 👨‍💻 Author
+## Author
 
 **Pujan Rasaili**
