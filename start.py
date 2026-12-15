@@ -98,7 +98,7 @@ class StartApp(tk.Tk):
             color = f"#{r:02x}{g:02x}{b:02x}"
             self.canvas.create_line(0, i, self.winfo_width(), i, fill=color, tags="gradient")
         self.start_color, self.end_color = self.end_color, self.start_color
-        self.after(50, self.create_gradient)
+        self._gradient_job = self.after(50, self.create_gradient)
 
     def hex_to_rgb(self, hex_color):
         hex_color = hex_color.lstrip("#")
@@ -113,7 +113,7 @@ class StartApp(tk.Tk):
         
         new_size = 24 if current_size > 24 else 26
         self.title_label.config(font=("Helvetica", new_size, "bold"))
-        self.after(500, self.animate_title_text)
+        self._title_job = self.after(500, self.animate_title_text)
 
     def add_button_hover_effect(self, button):
         def on_enter(e):
@@ -124,6 +124,14 @@ class StartApp(tk.Tk):
 
         button.bind("<Enter>", on_enter)
         button.bind("<Leave>", on_leave)
+
+    def destroy(self):
+        for name in ("_gradient_job", "_title_job"):
+            job = getattr(self, name, None)
+            if job is not None:
+                self.after_cancel(job)
+                setattr(self, name, None)
+        super().destroy()
 
     def start_action(self):
         self.destroy()
