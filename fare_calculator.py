@@ -128,12 +128,13 @@ class FareCalculator:
         """
         base = FareCalculator.BASE_FARE.get(vehicle_type, 50)
         per_km = FareCalculator.PER_KM_RATE.get(vehicle_type, 12)
+        distance = max(0, distance)
         distance_fare = distance * per_km
         
         multiplier = 1.0
         multiplier_text = "Standard"
         
-        if pickup_time:
+        if pickup_time and distance > 0:
             multiplier = FareCalculator._get_time_multiplier(pickup_time)
             if multiplier == FareCalculator.PEAK_HOUR_MULTIPLIER:
                 multiplier_text = "Peak Hours (1.5x)"
