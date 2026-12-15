@@ -199,6 +199,7 @@ class DriverRegistrationPage:
         license_clean = license_no.strip().upper()
         vehicle_clean = vehicle_number.strip().upper().replace(" ", "").replace("-", "")
 
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -233,7 +234,7 @@ class DriverRegistrationPage:
 
             # Insert driver
             query = """
-                INSERT INTO drivers (name, email, phone, password, license_number, vehicle_number, vehicle_type, status,)
+                INSERT INTO drivers (name, email, phone, password, license_number, vehicle_number, vehicle_type, status)
                 VALUES (?, ?, ?, ?, ?, ?, ?, 'available')
             """
             cursor.execute(query, (name, email, phone_clean, password, license_clean, vehicle_clean, vehicle_type))

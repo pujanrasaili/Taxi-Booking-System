@@ -129,6 +129,7 @@ class LoginPage:
             messagebox.showwarning("Validation Error", "All fields are required!")
             return
 
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()

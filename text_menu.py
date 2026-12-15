@@ -66,6 +66,7 @@ class TextBasedTaxiSystem:
             print("❌ Phone number must be 10 digits!")
             return
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -100,6 +101,7 @@ class TextBasedTaxiSystem:
         email = input("Enter email: ").strip()
         password = input("Enter password: ").strip()
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -172,6 +174,7 @@ class TextBasedTaxiSystem:
             print("❌ All fields are required!")
             return
         
+        conn = None
         try:
             # Validate date format
             datetime.strptime(date, "%Y-%m-%d")
@@ -207,6 +210,7 @@ class TextBasedTaxiSystem:
         print("  MY BOOKINGS")
         print("="*50)
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -251,6 +255,7 @@ class TextBasedTaxiSystem:
         
         booking_id = input("Enter booking ID to update: ").strip()
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -327,6 +332,7 @@ class TextBasedTaxiSystem:
             print("❌ Cancellation aborted.")
             return
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -357,13 +363,14 @@ class TextBasedTaxiSystem:
         email = input("Enter email: ").strip()
         password = input("Enter password: ").strip()
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
             
             cursor.execute("""
                 SELECT driver_id, name FROM drivers 
-                WHERE email = ? AND password = ?
+                WHERE email = ? AND password = ? AND status NOT IN ('pending', 'rejected')
             """, (email, password))
             
             result = cursor.fetchone()
@@ -410,6 +417,7 @@ class TextBasedTaxiSystem:
         print("  MY ASSIGNED TRIPS")
         print("="*50)
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -454,6 +462,7 @@ class TextBasedTaxiSystem:
         email = input("Enter email: ").strip()
         password = input("Enter password: ").strip()
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -510,6 +519,7 @@ class TextBasedTaxiSystem:
         print("  ALL BOOKINGS")
         print("="*50)
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
@@ -556,6 +566,7 @@ class TextBasedTaxiSystem:
         booking_id = input("Enter booking ID: ").strip()
         driver_id = input("Enter driver ID: ").strip()
         
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()

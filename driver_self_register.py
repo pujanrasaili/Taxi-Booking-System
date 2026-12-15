@@ -303,6 +303,7 @@ class DriverSelfRegistrationPage:
         license_clean = license_no.strip().upper()
         vehicle_clean = vehicle_number.strip().upper().replace(" ", "").replace("-", "")
 
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()

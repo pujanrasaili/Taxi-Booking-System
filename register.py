@@ -197,6 +197,7 @@ class RegisterPage:
         if phone_clean.startswith("01"):
             phone_clean = phone_clean[2:]
 
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
