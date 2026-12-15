@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 import sqlite3
+from password_utils import hash_password
 from config import DB_PATH
 from validation_utils import ValidationUtils
 
@@ -215,7 +216,7 @@ class RegisterPage:
                 return
 
             query = "INSERT INTO customers (name, address, email, password, phone) VALUES (?, ?, ?, ?, ?)"
-            cursor.execute(query, (name, address, email, password, phone_clean))
+            cursor.execute(query, (name, address, email, hash_password(password), phone_clean))
             conn.commit()
 
             messagebox.showinfo(

@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 import sqlite3
+from password_utils import hash_password
 from config import DB_PATH
 from validation_utils import ValidationUtils  # NEW IMPORT
 
@@ -237,7 +238,7 @@ class DriverRegistrationPage:
                 INSERT INTO drivers (name, email, phone, password, license_number, vehicle_number, vehicle_type, status)
                 VALUES (?, ?, ?, ?, ?, ?, ?, 'available')
             """
-            cursor.execute(query, (name, email, phone_clean, password, license_clean, vehicle_clean, vehicle_type))
+            cursor.execute(query, (name, email, phone_clean, hash_password(password), license_clean, vehicle_clean, vehicle_type))
             conn.commit()
 
             messagebox.showinfo(

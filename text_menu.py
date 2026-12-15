@@ -5,6 +5,7 @@ Run this instead of start.py to meet assignment requirements
 """
 
 import sqlite3
+from password_utils import hash_password, verify_password
 from datetime import datetime
 from config import DB_PATH
 
@@ -81,7 +82,7 @@ class TextBasedTaxiSystem:
             cursor.execute("""
                 INSERT INTO customers (name, address, phone, email, password)
                 VALUES (?, ?, ?, ?, ?)
-            """, (name, address, phone, email, password))
+            """, (name, address, phone, email, hash_password(password)))
             
             conn.commit()
             print(f"\n✅ Registration successful! Welcome {name}!")
@@ -107,13 +108,13 @@ class TextBasedTaxiSystem:
             cursor = conn.cursor()
             
             cursor.execute("""
-                SELECT customer_id, name FROM customers 
-                WHERE email = ? AND password = ?
-            """, (email, password))
+                SELECT customer_id, name, password FROM customers 
+                WHERE email = ?
+            """, (email,))
             
             result = cursor.fetchone()
             
-            if result:
+            if result and verify_password(password, result[2]):
                 self.current_user = result[0]
                 self.user_type = 'customer'
                 print(f"\n✅ Login successful! Welcome {result[1]}!")
@@ -369,13 +370,13 @@ class TextBasedTaxiSystem:
             cursor = conn.cursor()
             
             cursor.execute("""
-                SELECT driver_id, name FROM drivers 
-                WHERE email = ? AND password = ? AND status NOT IN ('pending', 'rejected')
-            """, (email, password))
+                SELECT driver_id, name, password FROM drivers 
+                WHERE email = ? AND status NOT IN ('pending', 'rejected')
+            """, (email,))
             
             result = cursor.fetchone()
             
-            if result:
+            if result and verify_password(password, result[2]):
                 self.current_user = result[0]
                 self.user_type = 'driver'
                 print(f"\n✅ Login successful! Welcome {result[1]}!")
@@ -468,13 +469,13 @@ class TextBasedTaxiSystem:
             cursor = conn.cursor()
             
             cursor.execute("""
-                SELECT aid, full_name FROM admin 
-                WHERE email = ? AND password = ?
-            """, (email, password))
+                SELECT aid, full_name, password FROM admin 
+                WHERE email = ?
+            """, (email,))
             
             result = cursor.fetchone()
             
-            if result:
+            if result and verify_password(password, result[2]):
                 self.current_user = result[0]
                 self.user_type = 'admin'
                 print(f"\n✅ Login successful! Welcome {result[1]}!")

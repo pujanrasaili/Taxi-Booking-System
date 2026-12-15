@@ -6,6 +6,7 @@ from contextlib import closing
 from unittest.mock import patch
 
 from text_menu import TextBasedTaxiSystem
+from password_utils import hash_password
 
 
 class TestAuthentication(unittest.TestCase):
@@ -35,7 +36,7 @@ class TestAuthentication(unittest.TestCase):
             conn.execute(
                 "INSERT INTO drivers VALUES (?, ?, ?, ?, ?)",
                 (1, "Test Driver", "driver@example.com",
-                 "Test123", status)
+                 hash_password("Test123"), status)
             )
             conn.commit()
 

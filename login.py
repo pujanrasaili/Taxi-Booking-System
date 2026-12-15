@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 import sqlite3
+from password_utils import verify_password
 from config import DB_PATH, COLORS
 
 
@@ -135,17 +136,17 @@ class LoginPage:
             cursor = conn.cursor()
 
             # Check customer
-            cursor.execute("SELECT * FROM customers WHERE email = ? AND password = ?", (email, password))
+            cursor.execute("SELECT customer_id, name, email, password FROM customers WHERE email = ?", (email,))
             customer = cursor.fetchone()
-            if customer:
+            if customer and verify_password(password, customer[3]):
                 messagebox.showinfo("Login Success", f"Welcome {customer[1]}!")
-                self.open_dashboard('customer', customer[0], customer[3], customer[1])
+                self.open_dashboard('customer', customer[0], customer[2], customer[1])
                 return
 
             # Check driver
-            cursor.execute("SELECT * FROM drivers WHERE email = ? AND password = ?", (email, password))
+            cursor.execute("SELECT driver_id, name, email, password FROM drivers WHERE email = ?", (email,))
             driver = cursor.fetchone()
-            if driver:
+            if driver and verify_password(password, driver[3]):
                 cursor.execute("SELECT status FROM drivers WHERE driver_id = ?", (driver[0],))
                 driver_status = cursor.fetchone()[0]
                 
@@ -171,9 +172,9 @@ class LoginPage:
                     return
 
             # Check admin
-            cursor.execute("SELECT * FROM admin WHERE email = ? AND password = ?", (email, password))
+            cursor.execute("SELECT aid, full_name, email, password FROM admin WHERE email = ?", (email,))
             admin = cursor.fetchone()
-            if admin:
+            if admin and verify_password(password, admin[3]):
                 messagebox.showinfo("Login Success", f"Welcome {admin[1]} (Admin)!")
                 self.open_dashboard('admin', admin[0], admin[2], admin[1])
                 return
