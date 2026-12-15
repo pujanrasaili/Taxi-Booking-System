@@ -1,4 +1,5 @@
 import re
+import math
 from datetime import datetime, date
 
 
@@ -230,6 +231,9 @@ class ValidationUtils:
             
             if booking_date is None:
                 return False, "Invalid date format"
+
+            if booking_date < date.today():
+                return False, "Cannot book for past dates"
             
             # Parse time
             time_str = booking_time_str.strip()
@@ -335,6 +339,9 @@ class ValidationUtils:
         """
         try:
             fare_amount = float(fare)
+
+            if not math.isfinite(fare_amount):
+                return False, "Invalid fare amount"
             
             if fare_amount <= 0:
                 return False, "Fare must be greater than 0"
@@ -358,6 +365,9 @@ class ValidationUtils:
         """
         try:
             dist = float(distance)
+
+            if not math.isfinite(dist):
+                return False, "Invalid distance"
             
             if dist <= 0:
                 return False, "Distance must be greater than 0"

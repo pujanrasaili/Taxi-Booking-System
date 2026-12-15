@@ -125,7 +125,7 @@ Run the complete unit test suite:
 python -B -m unittest discover -v
 ```
 
-The test suite currently contains 15 test methods covering:
+The test suite currently contains 31 test methods covering:
 
 - Standard fare calculations
 - Vehicle-specific pricing
@@ -136,6 +136,12 @@ The test suite currently contains 15 test methods covering:
 - Unknown vehicle types
 - Valid and invalid pickup-time strings
 - Fare breakdown consistency
+- Email, password, and phone validation
+- Name, licence, and vehicle number validation
+- Booking date and time validation
+- Location and address validation
+- Fare and distance limits
+- Non-finite numeric input rejection
 
 ## Continuous Integration
 
