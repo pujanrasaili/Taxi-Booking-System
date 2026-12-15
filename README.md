@@ -1,51 +1,84 @@
 # Taxi Booking System
 
-A desktop taxi booking application built with Python, Tkinter, and SQLite — supporting customers, drivers, and admins with a full booking management workflow.
+[![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Python Unit Tests](https://github.com/pujanrasaili/Taxi-Booking-System/actions/workflows/python-tests.yml/badge.svg?branch=main)](https://github.com/pujanrasaili/Taxi-Booking-System/actions/workflows/python-tests.yml)
+![Database](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite)
+![GUI](https://img.shields.io/badge/GUI-Tkinter-purple)
+
+A desktop taxi booking application developed using Python, Tkinter,
+and SQLite. The system provides separate interfaces for customers,
+drivers, and administrators to manage the taxi booking process.
 
 ## Features
 
 ### Customer
-- Register and login
-- Book a ride (choose vehicle type, pickup/dropoff, date & time)
+- Account registration and login
+- Instant and scheduled ride bookings
+- Vehicle type selection
+- Pickup and drop-off location selection
 - View, update, and cancel bookings
-- Fare estimate with peak hour & night surcharge
+- Fare estimation with time-based surcharges
 
 ### Driver
-- Self-registration (pending admin approval)
+- Self-registration with administrator approval
 - View and accept assigned bookings
-- Update trip status (accepted → started → completed)
+- Manage trip status: accepted, started, and completed
 
-### Admin
+### Administrator
 - Approve or reject driver registrations
-- Manage all bookings
-- View all customers and drivers
+- Manage customer and driver records
+- View and manage taxi bookings
 
-## Tech Stack
+## Technology Stack
 
-| Technology | Usage |
-|------------|-------|
-| Python 3 | Core language |
-| Tkinter | GUI framework |
-| SQLite | Local database |
+| Technology | Purpose |
+|------------|---------|
+| Python | Application logic |
+| Tkinter | Desktop graphical user interface |
+| SQLite | Local database management |
+| Pillow | Image processing |
+| unittest | Automated unit testing |
+| GitHub Actions | Continuous integration |
+| Git | Version control |
 
-## How to Run
+## Getting Started
 
-1. Clone or download this repository
-2. Make sure Python 3 is installed
-3. Install Pillow (for images):
-```
-   pip install pillow
-```
-4. Set up the database:
-```
+### Prerequisites
+
+- Python 3 installed
+- Git installed
+- Tkinter available in the Python installation
+
+The automated tests run on Python 3.13.
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/pujanrasaili/Taxi-Booking-System.git
+   cd Taxi-Booking-System
+   ```
+
+2. Install the required dependency:
+
+   ```bash
+   python -m pip install pillow
+   ```
+
+3. Initialise the database:
+
+   ```bash
    python database_setup.py
-```
-5. Launch the app:
-```
-   python start.py
-```
+   ```
 
-## Test Accounts
+4. Start the application:
+
+   ```bash
+   python start.py
+   ```
+
+## Demo Accounts
 
 | Role | Email | Password |
 |------|-------|----------|
@@ -53,34 +86,109 @@ A desktop taxi booking application built with Python, Tkinter, and SQLite — su
 | Driver | ram@gmail.com | ram123 |
 | Admin | admin@gmail.com | admin123 |
 
+These are demonstration credentials for local testing only.
+Do not use them in a production environment.
+
 ## Fare Calculation
 
-| Vehicle | Base Fare | Per KM |
-|---------|-----------|--------|
+| Vehicle Type | Base Fare | Rate per KM |
+|--------------|-----------|-------------|
 | Bike | Rs. 30 | Rs. 8 |
 | Hatchback | Rs. 40 | Rs. 10 |
 | Sedan | Rs. 50 | Rs. 12 |
 | SUV | Rs. 80 | Rs. 18 |
 | Van | Rs. 100 | Rs. 20 |
 
-> Peak hours (8–10 AM, 5–8 PM): 1.5x multiplier  
-> Night hours (11 PM–6 AM): 1.3x multiplier
+The standard fare is calculated using:
+
+    Total Fare = Base Fare + (Distance x Rate per KM)
+
+### Time-Based Pricing
+
+| Pricing Period | Time | Multiplier |
+|----------------|------|------------|
+| Morning peak | 08:00 - 10:00 | 1.5x |
+| Evening peak | 17:00 - 20:00 | 1.5x |
+| Night | 23:00 - 06:00 | 1.3x |
+| Standard | Remaining hours | 1.0x |
+
+Non-positive distances return the base fare without a surcharge.
+
+Distance estimation is simplified for demonstration purposes
+and does not use a live mapping service.
+
+## Automated Testing
+
+Run the complete unit test suite:
+
+```bash
+python -B -m unittest discover -v
+```
+
+The test suite currently contains 15 test methods covering:
+
+- Standard fare calculations
+- Vehicle-specific pricing
+- Peak-hour pricing and boundaries
+- Night-time pricing and boundaries
+- Zero and negative distances
+- Fractional distances
+- Unknown vehicle types
+- Valid and invalid pickup-time strings
+- Fare breakdown consistency
+
+## Continuous Integration
+
+GitHub Actions automatically runs the unit tests when:
+
+- Changes are pushed to the main branch
+- Pull requests target the main branch
+- The workflow is triggered manually
+
+The workflow status is displayed at the top of this README.
 
 ## Project Structure
+
+```text
+Taxi-Booking-System/
+|-- .github/
+|   `-- workflows/
+|       `-- python-tests.yml
+|-- .gitignore
+|-- admin_dashboard.py
+|-- approve_drivers.py
+|-- booking.py
+|-- cancel_booking.py
+|-- config.py
+|-- customer_dashboard.py
+|-- database_setup.py
+|-- driver_dashboard.py
+|-- driver_self_register.py
+|-- fare_calculator.py
+|-- login.py
+|-- manage_bookings.py
+|-- register.py
+|-- register_driver.py
+|-- start.py
+|-- text_menu.py
+|-- update_booking.py
+|-- validation_utils.py
+|-- view_bookings.py
+|-- test_fare_calculator.py
+|-- test_fare_boundaries.py
+`-- README.md
 ```
-├── start.py              # App entry point
-├── login.py              # Login page
-├── register.py           # Customer registration
-├── customer_dashboard.py # Customer main screen
-├── driver_dashboard.py   # Driver main screen
-├── admin_dashboard.py    # Admin main screen
-├── booking.py            # Book a ride
-├── fare_calculator.py    # Fare logic
-├── database_setup.py     # DB initialisation
-├── config.py             # App configuration
-└── validation_utils.py   # Input validation
-```
+
+## Limitations
+
+- The application uses a local SQLite database.
+- Distance estimates are for demonstration purposes.
+- Live GPS tracking and online payments are not implemented.
+- The application is intended as a desktop project rather
+  than a production ride-sharing platform.
 
 ## Author
 
 **Pujan Rasaili**
+
+GitHub: [pujanrasaili](https://github.com/pujanrasaili)
