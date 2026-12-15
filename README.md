@@ -125,7 +125,7 @@ Run the complete unit test suite:
 python -B -m unittest discover -v
 ```
 
-The test suite currently contains 38 test methods covering:
+The test suite currently contains 47 test methods covering:
 
 - Standard fare calculations
 - Vehicle-specific pricing
@@ -145,6 +145,10 @@ The test suite currently contains 38 test methods covering:
 - Driver authentication and approval checks
 - Incorrect password rejection
 - Database connection and booking error handling
+- Salted PBKDF2-SHA256 password hashing
+- Secure password verification
+- Existing password migration
+- Authentication across all three user roles
 
 ## Continuous Integration
 
