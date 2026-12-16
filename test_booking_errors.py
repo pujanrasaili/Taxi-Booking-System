@@ -1,5 +1,6 @@
 import sqlite3
 import unittest
+from datetime import date, timedelta
 from unittest.mock import patch
 
 from text_menu import TextBasedTaxiSystem
@@ -26,7 +27,7 @@ class TestBookingErrors(unittest.TestCase):
 
         with patch("builtins.input", side_effect=[
             "Kathmandu", "Bhaktapur",
-            "2027-01-01", "12:00", "Sedan"
+            (date.today() + timedelta(days=1)).isoformat(), "12:00", "Sedan"
         ]), patch("builtins.print") as output, \
              patch("text_menu.sqlite3.connect",
                    side_effect=sqlite3.OperationalError):

@@ -177,9 +177,34 @@ class TextBasedTaxiSystem:
         
         conn = None
         try:
-            # Validate date format
-            datetime.strptime(date, "%Y-%m-%d")
-            datetime.strptime(time, "%H:%M")
+            from validation_utils import ValidationUtils
+            from config import BASE_FARE
+
+            date = datetime.strptime(date, "%Y-%m-%d").date().isoformat()
+            time = datetime.strptime(time, "%H:%M").strftime("%H:%M")
+
+            validations = [
+                ValidationUtils.validate_location(pickup, "Pickup"),
+                ValidationUtils.validate_location(dropoff, "Drop-off"),
+                ValidationUtils.validate_same_location(pickup, dropoff),
+                ValidationUtils.validate_booking_date(date),
+                ValidationUtils.validate_booking_time(date, time)
+            ]
+
+            for valid, message in validations:
+                if not valid:
+                    print(message)
+                    return
+
+            vehicle = next(
+                (name for name in BASE_FARE
+                 if name.casefold() == vehicle.casefold()),
+                None
+            )
+
+            if vehicle is None:
+                print("Invalid vehicle type.")
+                return
             
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
