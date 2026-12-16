@@ -298,13 +298,15 @@ class ManageBookingsPage:
             if conn:
                 conn.close()
 
-    def check_driver_overlap(self, driver_id, booking_date, booking_time, booking_id=None):
+    def check_driver_overlap(self, driver_id, booking_date, booking_time, booking_id=None, conn=None):
         """
         CRITICAL: Check if driver has overlapping bookings
         Assignment requirement: "Ensure no two bookings overlap for the same driver"
         """
+        owns_connection = conn is None
         try:
-            conn = sqlite3.connect(DB_PATH)
+            if owns_connection:
+                conn = sqlite3.connect(DB_PATH)
             cursor = conn.cursor()
             
             # Query to find overlapping bookings for the same driver on the same date
@@ -339,7 +341,7 @@ class ManageBookingsPage:
         except sqlite3.Error as err:
             return False, f"Database error: {err}"
         finally:
-            if conn:
+            if owns_connection and conn is not None:
                 conn.close()
 
     def assign_driver(self):
@@ -403,7 +405,8 @@ class ManageBookingsPage:
                 driver_id, 
                 booking_date, 
                 booking_time, 
-                booking_id
+                booking_id,
+                conn=conn
             )
             
             if not can_assign:
