@@ -614,7 +614,7 @@ class TextBasedTaxiSystem:
             
             # Get booking details
             cursor.execute("""
-                SELECT pickup_time, booking_date FROM bookings
+                SELECT pickup_time, booking_date, status, driver_id FROM bookings
                 WHERE booking_id = ?
             """, (booking_id,))
             
@@ -626,6 +626,10 @@ class TextBasedTaxiSystem:
             
             booking_time = booking_result[0]
             booking_date = booking_result[1]
+
+            if booking_result[2] != "pending" or booking_result[3] is not None:
+                print("Booking is no longer available for assignment.")
+                return
             
             # CRITICAL: Check for overlapping bookings (MISSING IN YOUR CODE)
             cursor.execute("""

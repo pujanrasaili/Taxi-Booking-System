@@ -88,6 +88,37 @@ class TestDriverAssignment(unittest.TestCase):
             (None, "pending")
         )
 
+    def test_completed_booking(self):
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            conn.execute("UPDATE bookings SET status = 'completed'")
+            conn.commit()
+
+        self.assertEqual(
+            self.attempt_assignment("available"),
+            (None, "completed")
+        )
+
+    def test_cancelled_booking(self):
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            conn.execute("UPDATE bookings SET status = 'cancelled'")
+            conn.commit()
+
+        self.assertEqual(
+            self.attempt_assignment("available"),
+            (None, "cancelled")
+        )
+
+    def test_already_assigned_booking(self):
+        with closing(sqlite3.connect(self.db_path)) as conn:
+            conn.execute("INSERT INTO drivers VALUES (2, 'busy')")
+            conn.execute("UPDATE bookings SET driver_id = 2")
+            conn.commit()
+
+        self.assertEqual(
+            self.attempt_assignment("available"),
+            (2, "pending")
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
