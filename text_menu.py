@@ -559,7 +559,10 @@ class TextBasedTaxiSystem:
                 conn.close()
     
     def assign_driver_to_booking(self):
-        """Assign driver with overlap check - MISSING IN YOUR CODE"""
+        """Assign an eligible driver to a booking."""
+        if self.user_type != "admin" or self.current_user is None:
+            print("Administrator access required.")
+            return
         print("\n" + "="*50)
         print("  ASSIGN DRIVER TO BOOKING")
         print("="*50)
@@ -570,7 +573,19 @@ class TextBasedTaxiSystem:
         conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
+            conn.execute('BEGIN IMMEDIATE')
             cursor = conn.cursor()
+
+            cursor.execute("SELECT status FROM drivers WHERE driver_id = ?", (driver_id,))
+            driver = cursor.fetchone()
+
+            if driver is None:
+                print("Driver not found.")
+                return
+
+            if driver[0] not in ("available", "busy", "offline"):
+                print("Driver account is not approved.")
+                return
             
             # Get booking details
             cursor.execute("""
