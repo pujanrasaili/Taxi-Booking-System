@@ -366,13 +366,22 @@ class ManageBookingsPage:
         booking_values = self.tree.item(selected_item, "values")
         booking_id = booking_values[0]
 
+        conn = None
         try:
             conn = sqlite3.connect(DB_PATH)
+            conn.execute("BEGIN IMMEDIATE")
             cursor = conn.cursor()
+
+            cursor.execute("SELECT status FROM drivers WHERE driver_id = ?", (driver_id,))
+            driver = cursor.fetchone()
+
+            if driver is None or driver[0] not in ("available", "busy", "offline"):
+                messagebox.showerror("Assignment Error", "Driver account is not eligible.")
+                return
             
             # Get booking date and time
             cursor.execute("""
-                SELECT booking_date, pickup_time 
+                SELECT booking_date, pickup_time, status, driver_id 
                 FROM bookings 
                 WHERE booking_id = ?
             """, (booking_id,))
@@ -382,6 +391,10 @@ class ManageBookingsPage:
                 messagebox.showerror("Error", "Booking not found!")
                 return
             
+            if result[2] != "pending" or result[3] is not None:
+                messagebox.showerror("Assignment Error", "Booking is no longer available for assignment.")
+                return
+
             booking_date = result[0]
             booking_time = result[1]
             
