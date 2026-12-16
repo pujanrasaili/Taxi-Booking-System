@@ -63,7 +63,7 @@ The automated tests run on Python 3.13.
 2. Install the required dependency:
 
    ```bash
-   python -m pip install pillow
+   python -m pip install -r requirements.txt
    ```
 
 3. Initialise the database:
